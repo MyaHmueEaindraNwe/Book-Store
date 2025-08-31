@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<section th:fragment="showCase" id="showcase" class="d-flex justify-content-center align-items-center">
+    <div id="overlay"></div>
+    <div id="header" class="container text-white text-center">
+        <h3 class="display-5">Modern Book Store</h3>
+        <h1 class="display-1">The BookEnd</h1>
+        <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ad aperiam at debitis earum nihil nobis.</p>
+        <a th:href="@{/book-list}" class="btn btn-primary rounded px-5">Try Now</a>
+    </div>
+
+
+</section>
+<section th:fragment="shoppingCart">
+    <div class="container">
+        <div class="row my-3">
+            <div class="col-md-10"></div>
+            <div class="col-md-2">
+                <a th:href="@{/cart-view}">  <h3><i class="fa-solid fa-cart-shopping me-2"></i> <span class="badge text-bg-success" th:text="${cartSize}"></span></h3></a>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

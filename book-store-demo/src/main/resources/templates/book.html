@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/masterLayout :: layout(~{::main})}" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<main role="main" class="bg-light">
+    <div th:replace="~{fragments/headSection :: showCase}"></div>
+    <div th:replace="~{fragments/headSection :: shoppingCart}"></div>
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-6 p-5">
+
+                    <img th:src="${book.imgUrl}"  class="img-thumbnail rounded shadow" alt="Image">
+
+            </div>
+            <div class="col-md-6 p-5">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 th:text="${book.title}"></h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text" th:text="${'$'+ book.price}"></p>
+                        <p class="card-text" th:text="${book.genre}"></p>
+                        <p class="card-text" th:text="${'written by -'+ book.getAuthor().firstName+' '+book.getAuthor().lastName}"></p>
+                        <p class="card-text lead">
+                            <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                                dolor nobis odio porro praesentium ratione similique tempora
+                                totam unde. Aliquam atque cum illo itaque maxime odio, qui
+                                quisquam quo vel!</span><span>Cumque deserunt et fuga molestias
+                            natus quia rem suscipit tempora tempore veniam? Consequuntur ea est
+                            fuga impedit, in ipsam laborum magni mollitia numquam obcaecati
+                            officiis pariatur praesentium provident quisquam voluptates!</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="my-3">
+                    <a th:href="@{/book-list}" class="btn btn-primary me-3">Continue Shopping</a>
+                    <a th:href="@{'/add-to-cart?id='+${book.id}}" class="btn btn-secondary me-3">Add Cart</a>
+                    <a th:href="@{/cart-view}"
+                       class="btn btn-success me-3">CartView</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

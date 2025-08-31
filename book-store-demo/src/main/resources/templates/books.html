@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/masterLayout :: layout(~{::main})}"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<main role="main" class="bg-light">
+    <div th:replace="~{fragments/headSection :: showCase}"></div>
+    <div th:replace="~{fragments/headSection :: shoppingCart}"></div>
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-3" th:each="book : ${books}">
+                <div class="card me-3 mb-3 shadow" style="width: 18rem;">
+                    <img th:src="${book.imgUrl}" height="250"
+                         class="card-img-top" alt="Image">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${book.title}"></h5>
+                        <p class="card-text" th:text="${book.getAuthor().firstName +' '
+                        + book.getAuthor().lastName}"></p>
+                    </div>
+                    <div class="card-footer d-flex justify-content-between align-items-center">
+                        <div class="card-text" th:text="${'$'+ book.price}"></div>
+                        <a th:href="@{'/book-detail?id='+${book.id}}" class="btn btn-link"><i>Details</i></a>
+                        <div class="card-text" th:text="${book.genre}"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

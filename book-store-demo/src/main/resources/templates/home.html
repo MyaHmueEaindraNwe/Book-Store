@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html th:replace="~{layout/masterLayout :: layout(~{::main})}"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<main role="main">
+    <div th:replace="~{fragments/headSection :: showCase}"></div>
+    <section id="icons p-3">
+        <div class="container">
+            <h1 class="text-center my-3">Books For All</h1>
+            <div class="row">
+                <div class="col-md-4">
+                    <img  th:src="@{/bootstrap/images/icons/campfire.png}" class="img-fluid" alt="">
+                    <h3 class="text-center">Dream Big Dreams</h3>
+                    <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, impedit, quaerat.
+                        Earum hic itaque maxime quae quaerat, quam quas quo?</p>
+                </div>
+                <div class="col-md-4">
+                    <img th:src="@{/bootstrap/images/icons/tent.png}" class="img-fluid" alt="">
+                    <h3 class="text-center">Chase Your Dreams</h3>
+                    <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, impedit, quaerat.
+                        Earum hic itaque maxime quae quaerat, quam quas quo?</p>
+                </div>
+                <div class="col-md-4">
+                    <img th:src="@{/bootstrap/images/icons/nature.png}" class="img-fluid" alt="">
+                    <h3 class="text-center">Do What You Want!</h3>
+                    <p class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci, impedit, quaerat.
+                        Earum hic itaque maxime quae quaerat, quam quas quo?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="bestsellers">
+        <div class="container mt-3 p-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card shadow rounded">
+                        <img th:src="@{/bootstrap/images/cover/a-pale.jpg}"
+                            height="350"  class="card-img-top"
+                             alt="">
+                        <div class="card-body">
+                            <div class="card-title">A Pale View of Hills</div>
+                            <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab consequuntur delectus et explicabo neque numquam!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow rounded">
+                        <img height="350" th:src="@{/bootstrap/images/cover/a-tale.jpg}"
+                             class="card-img-top"
+                             alt="">
+                        <div class="card-body">
+                            <div class="card-title">A Tale of Two Cities</div>
+                            <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab consequuntur delectus et explicabo neque numquam!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="images">
+        <div class="container mt-3 p-3">
+            <div class="row">
+                <div class="col-md-3 mb-3"
+                     th:each="img : ${images}">
+                    <img th:src="${img}" class="img-fluid rounded shadow" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>
